@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ödeme Bilgileri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sunflower:#FFD100;
+    --sunflower-deep:#E0A500;
+    --cream:#FFFBEA;
+    --ink:#241E0C;
+    --ink-soft:#5B5330;
+    --ember:#D64545;
+    --ember-deep:#B93636;
+    --line:#C99A00;
+    --ok:#2F7A4D;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--sunflower);
+    background-image:
+      radial-gradient(circle at 0 0, rgba(255,255,255,.14), transparent 40%),
+      radial-gradient(circle at 100% 100%, rgba(0,0,0,.05), transparent 45%);
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    min-height:100vh;
+  }
+  header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:20px 24px;
+  }
+  .logo-area{
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .logo-badge{
+    width:44px;height:44px;
+    border-radius:10px;
+    background:var(--ink);
+    color:var(--sunflower);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:19px;
+    flex-shrink:0;
+  }
+  .logo-text{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:18px;
+    letter-spacing:.2px;
+  }
+  main{
+    display:flex;
+    justify-content:center;
+    padding:24px 16px 60px;
+  }
+  .card{
+    width:100%;
+    max-width:460px;
+    background:var(--cream);
+    border-radius:18px;
+    border:1px solid rgba(36,30,12,.12);
+    padding:28px 26px 24px;
+    position:relative;
+    overflow:hidden;
+  }
+  .card::before, .card::after{
+    content:"";
+    position:absolute;
+    width:64px;height:64px;
+    border:1.5px solid var(--line);
+    opacity:.35;
+    border-radius:50%;
+  }
+  .card::before{ top:-32px; left:-32px; }
+  .card::after{ bottom:-32px; right:-32px; }
+  .eyebrow{
+    font-size:12px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin:0 0 4px;
+  }
+  h1{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:26px;
+    margin:0 0 22px;
+  }
+  .field{
+    margin-bottom:16px;
+  }
+  .field-label{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    margin-bottom:5px;
+    display:block;
+  }
+  .field-value{
+    background:#fff;
+    border:1px solid rgba(36,30,12,.15);
+    border-radius:10px;
+    padding:12px 14px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    font-size:15px;
+  }
+  .field-value.mono{
+    font-family:'JetBrains Mono',monospace;
+    font-weight:500;
+    letter-spacing:.3px;
+    font-size:14.5px;
+  }
+  .copy-btn{
+    border:none;
+    background:var(--ink);
+    color:var(--sunflower);
+    font-family:'Inter',sans-serif;
+    font-size:12.5px;
+    font-weight:600;
+    padding:7px 12px;
+    border-radius:7px;
+    cursor:pointer;
+    flex-shrink:0;
+    transition:background .15s ease;
+  }
+  .copy-btn:hover{ background:#000; }
+  .copy-btn.copied{ background:var(--ok); color:#fff; }
+  .note-box{
+    background:rgba(214,69,69,.08);
+    border:1px solid rgba(214,69,69,.35);
+    border-radius:10px;
+    padding:12px 14px;
+    font-size:13.5px;
+    color:var(--ember-deep);
+    line-height:1.5;
+    margin-top:6px;
+  }
+  .card + .card{
+    margin-top:16px;
+  }
+  .file-drop{
+    border:1.5px dashed rgba(36,30,12,.3);
+    border-radius:10px;
+    padding:18px 14px;
+    text-align:center;
+    cursor:pointer;
+    background:#fff;
+    font-size:13.5px;
+    color:var(--ink-soft);
+  }
+  .file-drop.has-file{
+    border-color:var(--ok);
+    color:var(--ink);
+  }
+  .field label.field-label{
+    cursor:default;
+  }
+  input#receiptName{
+    width:100%;
+    padding:12px 14px;
+    border-radius:10px;
+    border:1px solid rgba(36,30,12,.15);
+    font-family:'Inter',sans-serif;
+    font-size:15px;
+    background:#fff;
+    color:var(--ink);
+  }
+  .send-btn{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:none;
+    background:var(--ink);
+    color:var(--sunflower);
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:14.5px;
+    cursor:pointer;
+    margin-top:14px;
+  }
+  .send-btn:disabled{
+    opacity:.5;
+    cursor:not-allowed;
+  }
+  .receipt-msg{
+    font-size:13px;
+    margin-top:10px;
+    display:none;
+  }
+  .receipt-msg.ok{ color:var(--ok); display:block; }
+  .receipt-msg.err{ color:var(--ember-deep); display:block; }
+  footer{
+    text-align:center;
+    padding:0 16px 30px;
+  }
+                              @media (max-width:420px){
+    h1{ font-size:22px; }
+    .card{ padding:22px 18px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-area">
+    <div class="logo-badge">L</div>
+    <div class="logo-text" id="siteTitleDisplay">Site Adı</div>
+  </div>
+</header>
+
+<main>
+  <div class="card">
+    <p class="eyebrow">Ödeme bilgileri</p>
+    <h1>Havale / EFT ile ödeme</h1>
+
+    <div class="field">
+      <span class="field-label">Ad Soyad</span>
+      <div class="field-value"><span id="v-fullname">—</span></div>
+    </div>
+
+    <div class="field">
+      <span class="field-label">Banka</span>
+      <div class="field-value"><span id="v-bank">—</span></div>
+    </div>
+
+    <div class="field">
+      <span class="field-label">IBAN</span>
+      <div class="field-value mono">
+        <span id="v-iban">—</span>
+        <button class="copy-btn" id="copyBtn">Kopyala</button>
+      </div>
+    </div>
+
+    <div class="field" style="margin-bottom:6px;">
+      <span class="field-label">Açıklama kısmına yazılacak</span>
+      <div class="field-value"><span id="v-desc">—</span></div>
+    </div>
+
+    <div class="note-box">
+      Lütfen ödeme açıklamasına yukarıdaki bilgiyi eksiksiz yazın, aksi halde ödemeniz eşleştirilemeyebilir.
+    </div>
+
+    <div class="field" style="margin-bottom:6px;margin-top:20px;">
+      <span class="field-label">Dekont ekle (PDF veya JPG)</span>
+      <div class="file-drop" id="fileDrop">Dosya seçmek için dokun</div>
+      <input type="file" id="receiptFile" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" style="display:none;">
+    </div>
+
+    <button class="send-btn" id="sendReceiptBtn">Ödemeyi tamamla</button>
+    <p class="receipt-msg" id="receiptMsg"></p>
+  </div>
+</main>
+
+<script>
+const STORAGE_KEY = 'payment-site-data';
+const DEFAULT_DATA = {
+  siteTitle: 'Site Adı',
+  logoChar: 'L',
+  fullname: 'Ad Soyad',
+  bank: 'Banka Adı',
+  iban: 'TR00 0000 0000 0000 0000 0000 00',
+  desc: 'Ad Soyad + Sipariş No',
+  password: 'admin123'
+};
+
+let currentData = {...DEFAULT_DATA};
+
+function renderPublic(d){
+  document.getElementById('siteTitleDisplay').textContent = d.siteTitle;
+  document.querySelector('.logo-badge').textContent = d.logoChar;
+  document.getElementById('v-fullname').textContent = d.fullname;
+  document.getElementById('v-bank').textContent = d.bank;
+  document.getElementById('v-iban').textContent = d.iban;
+  document.getElementById('v-desc').textContent = d.desc;
+}
+
+async function loadData(){
+  try{
+    const res = await window.storage.get(STORAGE_KEY, true);
+    if(res && res.value){
+      currentData = JSON.parse(res.value);
+    } else {
+      currentData = {...DEFAULT_DATA};
+    }
+  }catch(e){
+    currentData = {...DEFAULT_DATA};
+  }
+  renderPublic(currentData);
+}
+
+async function saveData(newData){
+  currentData = newData;
+  try{
+    await window.storage.set(STORAGE_KEY, JSON.stringify(newData), true);
+  }catch(e){
+    console.error('Kaydetme hatası', e);
+  }
+  renderPublic(currentData);
+}
+
+loadData();
+
+document.getElementById('copyBtn').addEventListener('click', ()=>{
+  const iban = document.getElementById('v-iban').textContent;
+  navigator.clipboard.writeText(iban.replace(/\s/g,''));
+  const btn = document.getElementById('copyBtn');
+  btn.textContent = 'Kopyalandı';
+  btn.classList.add('copied');
+  setTimeout(()=>{ btn.textContent='Kopyala'; btn.classList.remove('copied'); }, 1600);
+});
+
+const fileDrop = document.getElementById('fileDrop');
+const receiptFileInput = document.getElementById('receiptFile');
+const receiptMsg = document.getElementById('receiptMsg');
+const sendBtn = document.getElementById('sendReceiptBtn');
+let selectedFile = null;
+const MAX_FILE_BYTES = 4 * 1024 * 1024;
+
+fileDrop.addEventListener('click', ()=> receiptFileInput.click());
+
+receiptFileInput.addEventListener('change', ()=>{
+  const f = receiptFileInput.files[0];
+  receiptMsg.className = 'receipt-msg';
+  receiptMsg.textContent = '';
+  if(!f){ return; }
+  if(f.size > MAX_FILE_BYTES){
+    selectedFile = null;
+    fileDrop.classList.remove('has-file');
+    fileDrop.textContent = 'Dosya seçmek için dokun';
+    receiptMsg.className = 'receipt-msg err';
+    receiptMsg.textContent = 'Dosya çok büyük. Lütfen 4 MB altında bir dosya seçin.';
+    return;
+  }
+  selectedFile = f;
+  fileDrop.classList.add('has-file');
+  fileDrop.textContent = f.name;
+});
+
+function fileToBase64(file){
+  return new Promise((resolve, reject)=>{
+    const reader = new FileReader();
+    reader.onload = ()=> resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+sendBtn.addEventListener('click', async ()=>{
+  receiptMsg.className = 'receipt-msg';
+  receiptMsg.textContent = '';
+
+  if(!selectedFile){
+    receiptMsg.className = 'receipt-msg err';
+    receiptMsg.textContent = 'Lütfen bir dekont dosyası seçin.';
+    return;
+  }
+
+  sendBtn.disabled = true;
+  sendBtn.textContent = 'Gönderiliyor...';
+
+  try{
+    const dataUrl = await fileToBase64(selectedFile);
+    const id = 'receipt:' + Date.now() + '-' + Math.random().toString(36).slice(2,8);
+    const record = {
+      filename: selectedFile.name,
+      mimeType: selectedFile.type,
+      dataUrl: dataUrl,
+      submittedAt: new Date().toISOString()
+    };
+    await window.storage.set(id, JSON.stringify(record), true);
+
+    receiptMsg.className = 'receipt-msg ok';
+    receiptMsg.textContent = 'Ödemeniz alındı. Dekontunuz iletildi, teşekkürler.';
+    selectedFile = null;
+    receiptFileInput.value = '';
+    fileDrop.classList.remove('has-file');
+    fileDrop.textContent = 'Dosya seçmek için dokun';
+  }catch(e){
+    receiptMsg.className = 'receipt-msg err';
+    receiptMsg.textContent = 'Gönderilirken bir hata oluştu, tekrar deneyin.';
+  }finally{
+    sendBtn.disabled = false;
+    sendBtn.textContent = 'Ödemeyi tamamla';
+  }
+});
+
+</script>
+
+</body>
+</html>
